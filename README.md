@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Prop Firm Skills: Claude Code skills that keep traders, EAs and bots inside prop-firm rules." width="100%">
 
-### Claude Code skills for passing and keeping funded accounts
+# Claude Prop Firm Skills: Drawdown Rules, Pass Odds and MT5 Guards
+
+Claude Code skills for passing and keeping funded accounts.
 
 **Exact drawdown maths · challenge pass odds · MT5 equity guard EA · futures trailing-drawdown guards · news and banned-practice checks · rule-aware journals**<br>
 FTMO · FundedNext · The5ers · FundingPips · Topstep · Apex, computed the way each firm computes them.
@@ -13,7 +15,7 @@ FTMO · FundedNext · The5ers · FundingPips · Topstep · Apex, computed the wa
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-prop-firm-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-prop-firm-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -66,7 +68,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`)
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-prop-firm-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`)
 
 ```bash
 git clone https://github.com/Viprasol-Tech/claude-prop-firm-skills
@@ -103,6 +113,30 @@ Never down $2,000 from the start, still breached: the trailing floor had
 moved up with the end-of-day balance.
 
 **`PropGuard.mqh`** - drop-in MQL5 guard for any EA (see `mt5-ea-guard`).
+
+## ❓ Questions people ask
+
+### How does the Topstep Combine maximum loss limit trail?
+
+As of November 2026, the Topstep Trading Combine 50K has a $2,000 max loss that trails the end-of-day balance. It locks at the starting balance and is monitored in real time, including unrealised P&L. The optional Daily Loss Limit pauses trading until 5 PM CT and is not a failure. The target is $3,000.
+[More on this](plugins/prop-firm-guard/skills/prop-rules-engine/SKILL.md)
+
+### What is the FTMO 1-Step consistency rule for the best day?
+
+As of November 2026, FTMO 1-Step has a consistency rule: the best day must be at most 50% of total profit, from 12 Oct 2026. FTMO Instant caps the best day at 30%. FTMO changed this threshold on 12 Oct 2026, and firms change such thresholds often, so check the firm's page before relying on it.
+[More on this](plugins/prop-firm-guard/skills/prop-rules-engine/SKILL.md)
+
+### Why does my prop firm say I breached when my own stats say I did not?
+
+Most such disputes come from measuring a different number than the firm. The common mismatches are closed P&L instead of equity, local midnight instead of the firm's reset, and balance instead of the higher of balance and equity. Firms measure equity, which is closed plus floating P&L net of swaps and commissions.
+[More on this](plugins/prop-firm-guard/skills/prop-journal/SKILL.md)
+
+### Does Apex Trader Funding allow trading bots or EAs?
+
+As of November 2026, Apex bans bots, algorithms, fully automated systems and HFT on all account types, evaluations included. Copying is allowed only across your own accounts, with orders placed manually. Topstep differs: bots through the TopstepX API are allowed, but the API is sim-only, and HFT, VPS and VPN use are banned.
+[More on this](plugins/prop-firm-guard/skills/futures-bot-guard/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
